@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Application</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4caf50">
+    <link rel="icon" href="icon-192.svg">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+</head>
+<body class="light-mode">
+    <div class="container">
+        <header>
+            <h1>To-Do List</h1>
+            <div class="theme-toggle">
+                <button id="theme-toggle-btn"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <div class="motivational-quote">
+            <p id="quote-text">"The secret of getting ahead is getting started."</p>
+        </div>
+
+        <div class="progress-tracker">
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            <div class="progress-stats">
+                <span id="completed-tasks">0</span> completed / <span id="total-tasks">0</span> total
+            </div>
+        </div>
+
+        <div class="task-controls">
+            <button id="add-task-btn" class="btn primary-btn"><i class="fas fa-plus"></i> Add Task</button>
+            <div class="filter-controls">
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="personal">Personal</option>
+                    <option value="work">Work</option>
+                    <option value="study">Study</option>
+                    <option value="goals">Goals</option>
+                </select>
+                <select id="priority-filter">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <select id="status-filter">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search tasks...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="tasks-container" id="tasks-list">
+            <!-- Tasks will be added here dynamically -->
+        </div>
+
+        <!-- Add Task Modal -->
+        <div id="add-task-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Add New Task</h2>
+                <form id="add-task-form">
+                    <div class="form-group">
+                        <label for="task-title">Title:</label>
+                        <input type="text" id="task-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Description:</label>
+                        <textarea id="task-description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-category">Category:</label>
+                        <select id="task-category">
+                            <option value="personal">Personal</option>
+                            <option value="work">Work</option>
+                            <option value="study">Study</option>
+                            <option value="goals">Goals</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Priority:</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-due-date">Due Date:</label>
+                        <input type="datetime-local" id="task-due-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-reminder">Set Reminder:</label>
+                        <input type="checkbox" id="task-reminder">
+                    </div>
+                    <button type="submit" class="btn primary-btn">Add Task</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Task Modal -->
+        <div id="edit-task-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Task</h2>
+                <form id="edit-task-form">
+                    <input type="hidden" id="edit-task-id">
+                    <div class="form-group">
+                        <label for="edit-task-title">Title:</label>
+                        <input type="text" id="edit-task-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-description">Description:</label>
+                        <textarea id="edit-task-description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-category">Category:</label>
+                        <select id="edit-task-category">
+                            <option value="personal">Personal</option>
+                            <option value="work">Work</option>
+                            <option value="study">Study</option>
+                            <option value="goals">Goals</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-priority">Priority:</label>
+                        <select id="edit-task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-due-date">Due Date:</label>
+                        <input type="datetime-local" id="edit-task-due-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-task-reminder">Set Reminder:</label>
+                        <input type="checkbox" id="edit-task-reminder">
+                    </div>
+                    <button type="submit" class="btn primary-btn">Update Task</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Theme Customization Modal -->
+        <div id="theme-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Theme Customization</h2>
+                <div class="theme-options">
+                    <div class="theme-option" data-theme="light">
+                        <div class="theme-preview light-preview"></div>
+                        <span>Light Mode</span>
+                    </div>
+                    <div class="theme-option" data-theme="dark">
+                        <div class="theme-preview dark-preview"></div>
+                        <span>Dark Mode</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
